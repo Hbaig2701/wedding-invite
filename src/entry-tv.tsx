@@ -11,10 +11,7 @@ import allison from './assets/fonts/allison-latin-400-normal.woff2'
 // entrance: /tv/?o=landscape (1920 x 1080) or /tv/?o=portrait (1080 x 1920),
 // photographed at 2x for 4K. The Shaadi invitation's border, ivory and gold.
 applyTheme(shaadiTheme)
-const params = new URLSearchParams(location.search)
-const portrait = params.get('o') === 'portrait'
-// ?names=script writes the names in the same handwriting as the "and".
-const cursive = params.get('names') === 'script'
+const portrait = new URLSearchParams(location.search).get('o') === 'portrait'
 const W = portrait ? 1080 : 1920, H = portrait ? 1920 : 1080
 document.documentElement.style.width = document.body.style.width = `${W}px`
 document.documentElement.style.height = document.body.style.height = `${H}px`
@@ -29,11 +26,6 @@ const name: CSSProperties = { fontFamily: 'var(--font-display)', fontWeight: 400
 
 // A hairline that tapers to a point at the outer end, like a pen stroke
 // running into (or out of) the handwritten "and".
-const nameStyle: CSSProperties = cursive
-  ? { fontFamily: "'Allison'", color: 'var(--ink)', margin: 0, lineHeight: portrait ? 0.95 : 0.78 }
-  : name
-const nameSize = cursive ? (portrait ? 250 : 140) : (portrait ? 132 : 92)
-
 function Swash({ w, flip }: { w: number; flip?: boolean }) {
   const h = 24, c = 12
   const d = `M0 ${c} Q ${w * 0.45} ${c - 5} ${w} ${c - 1.4} L ${w} ${c + 1.4} Q ${w * 0.45} ${c - 3} 0 ${c} Z`
@@ -63,22 +55,25 @@ function Rule({ w }: { w: number }) {
   )
 }
 
+// Sizes for each orientation: [portrait, landscape].
+const sz = <T,>(p: T, l: T) => (portrait ? p : l)
+
 function Welcome() {
   return (
     <div className="hero-folio" style={{ position: 'relative', width: W, height: H, padding: 0, display: 'block', minHeight: 0 }}>
-      <ReferenceFrame className="folio-frame" bandRatio={portrait ? 0.12 : 0.068} />
+      <ReferenceFrame className="folio-frame" bandRatio={sz(0.12, 0.068)} />
       <div style={{ position: 'absolute', inset: 0, zIndex: 3, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
-        <div className="hero-calligraphy" style={{ width: portrait ? 400 : cursive ? 220 : 240, margin: '0 auto' }} />
-        <p style={{ ...italic, fontSize: portrait ? 60 : 46, marginTop: portrait ? 60 : 14 }}>Welcome to the Wedding of</p>
-        <div style={{ marginTop: portrait ? 64 : cursive ? 14 : 26 }}>
-          <p style={{ ...nameStyle, fontSize: nameSize }}>Iman</p>
-          <div style={{ margin: portrait ? '6px 0 10px' : '-4px 0 4px' }}><And size={portrait ? 150 : 106} line={portrait ? 170 : 140} /></div>
-          <p style={{ ...nameStyle, fontSize: nameSize }}>Hamza</p>
+        <div className="hero-calligraphy" style={{ width: sz(420, 330), margin: '0 auto' }} />
+        <p style={{ ...italic, fontSize: sz(70, 66), marginTop: sz(70, 30) }}>Welcome to the Wedding of</p>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: sz(8, 22), marginTop: sz(70, 44) }}>
+          <p style={{ ...name, fontSize: sz(70, 118) }}>Iman</p>
+          <div style={{ transform: `translateY(${sz(-4, -8)}px)` }}><And size={sz(88, 132)} line={sz(40, 90)} /></div>
+          <p style={{ ...name, fontSize: sz(70, 118) }}>Hamza</p>
         </div>
-        <p style={{ ...italic, fontSize: portrait ? 48 : 38, marginTop: (portrait ? 56 : 22) + (cursive ? (portrait ? 14 : 24) : 0) }}>December 21st, 2026</p>
-        <div style={{ margin: portrait ? '52px 0 40px' : cursive ? '12px 0 8px' : '18px 0 14px' }}><Rule w={portrait ? 190 : 210} /></div>
-        <p style={{ ...italic, fontSize: portrait ? 46 : 36, color: 'var(--ink-soft)' }}>Hosted by</p>
-        <p style={{ ...caps, fontSize: portrait ? 38 : 34, letterSpacing: portrait ? '0.12em' : '0.18em', marginTop: 10 }}>Sania and Shahid Mahmood</p>
+        <p style={{ ...italic, fontSize: sz(62, 58), marginTop: sz(70, 46) }}>December 21st, 2026</p>
+        <div style={{ margin: sz('56px 0 44px', '30px 0 26px') }}><Rule w={sz(190, 230)} /></div>
+        <p style={{ ...italic, fontSize: sz(58, 52) }}>Hosted by</p>
+        <p style={{ ...caps, fontSize: sz(44, 50), letterSpacing: sz('0.06em', '0.14em'), marginTop: 12, whiteSpace: 'nowrap' }}>Sania and Shahid Mahmood</p>
       </div>
     </div>
   )
