@@ -57,28 +57,6 @@ function And({ size, line, gap }: { size: number; line: number; gap: number }) {
   )
 }
 
-// The "and" exactly as in the first cursive version: a long hairline either
-// side, tapering to a point at the outer end.
-function OrigSwash({ w, flip }: { w: number; flip?: boolean }) {
-  const h = 24, c = 12
-  const d = `M0 ${c} Q ${w * 0.45} ${c - 5} ${w} ${c - 1.4} L ${w} ${c + 1.4} Q ${w * 0.45} ${c - 3} 0 ${c} Z`
-  return (
-    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ display: 'block', transform: flip ? 'scaleX(-1)' : undefined, overflow: 'visible' }}>
-      <path d={d} fill="var(--ink)" />
-    </svg>
-  )
-}
-
-function OrigAnd({ size, line }: { size: number; line: number }) {
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ transform: `translate(${size * 0.08}px, ${size * 0.16}px)` }}><OrigSwash w={line} /></div>
-      <span style={{ fontFamily: "'Allison'", fontSize: size, lineHeight: 1, color: 'var(--ink)', padding: '0 0.04em' }}>and</span>
-      <div style={{ transform: `translate(${-size * 0.06}px, ${size * 0.16}px)` }}><OrigSwash w={line} flip /></div>
-    </div>
-  )
-}
-
 function Rule({ w }: { w: number }) {
   const line: CSSProperties = { display: 'block', width: w, height: 1.5, background: 'var(--gold)' }
   return (
@@ -96,13 +74,25 @@ const sz = <T,>(p: T, l: T) => (portrait ? p : l)
 function Names() {
   if (cursive) {
     // The names in Pinyon Script, as on the very first welcome screen, with
-    // the handwritten "and" between them.
-    const nm: CSSProperties = { fontFamily: "'Pinyon Script'", color: 'var(--ink)', margin: 0, lineHeight: 1.1, fontSize: sz(96, 150) }
+    // Bodoni Moda's italic ampersand between them. Measured per em: Pinyon's
+    // capitals stand 0.68 tall, and the H of "Hamza" sits 0.13 further from
+    // its neighbour than the n of "Iman" does (measured on the render); the ampersand's ink spans 0.766 wide by 0.77 tall (from -0.01).
+    // The ampersand is drawn to exactly its ink box, 0.85 of the capitals'
+    // height, centred on their middle, with equal space to the ink either side.
+    const F = sz(96, 150)
+    const capH = 0.68 * F
+    const ampH = 0.85 * capH
+    const A = ampH / 0.77
+    const gap = sz(30, 46)
+    const nm: CSSProperties = { fontFamily: "'Pinyon Script'", color: 'var(--ink)', margin: 0, lineHeight: 1.1, fontSize: F }
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: sz(6, 16), marginTop: sz(50, 18) }}>
-        <p style={nm}>Iman</p>
-        <div style={{ transform: `translateY(${sz(-4, -6)}px)` }}><OrigAnd size={sz(90, 128)} line={sz(54, 120)} /></div>
-        <p style={nm}>Hamza</p>
+      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', marginTop: sz(50, 18) }}>
+        <p style={{ ...nm, marginRight: gap }}>Iman</p>
+        <svg width={0.766 * A} height={ampH} viewBox={`0 0 ${0.766 * A} ${ampH}`}
+          style={{ overflow: 'visible', verticalAlign: 'baseline', transform: `translateY(${-(capH - ampH) / 2}px)` }}>
+          <text x={-0.02 * A} y={0.76 * A} fontFamily="'Bodoni Moda'" fontStyle="italic" fontSize={A} fill="var(--ink)">&amp;</text>
+        </svg>
+        <p style={{ ...nm, marginLeft: gap - 0.065 * F }}>Hamza</p>
       </div>
     )
   }
