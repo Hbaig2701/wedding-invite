@@ -89,7 +89,7 @@ function Names() {
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', marginTop: sz(50, 18) }}>
         <p style={{ ...nm, marginRight: gap }}>Iman</p>
         <svg width={0.766 * A} height={ampH} viewBox={`0 0 ${0.766 * A} ${ampH}`}
-          style={{ overflow: 'visible', verticalAlign: 'baseline', transform: `translateY(${-(capH - ampH) / 2 + sz(0, -3)}px)` }}>
+          style={{ overflow: 'visible', verticalAlign: 'baseline', transform: `translateY(${0.01 * A + sz(0, -8)}px)` }}>
           <text x={-0.02 * A} y={0.76 * A} fontFamily="'Bodoni Moda'" fontStyle="italic" fontSize={A} fill="var(--ink)">&amp;</text>
         </svg>
         <p style={{ ...nm, marginLeft: gap - 0.065 * F }}>Hamza</p>
