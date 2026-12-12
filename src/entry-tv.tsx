@@ -57,6 +57,28 @@ function And({ size, line, gap }: { size: number; line: number; gap: number }) {
   )
 }
 
+// The "and" exactly as in the first cursive version: a long hairline either
+// side, tapering to a point at the outer end.
+function OrigSwash({ w, flip }: { w: number; flip?: boolean }) {
+  const h = 24, c = 12
+  const d = `M0 ${c} Q ${w * 0.45} ${c - 5} ${w} ${c - 1.4} L ${w} ${c + 1.4} Q ${w * 0.45} ${c - 3} 0 ${c} Z`
+  return (
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ display: 'block', transform: flip ? 'scaleX(-1)' : undefined, overflow: 'visible' }}>
+      <path d={d} fill="var(--ink)" />
+    </svg>
+  )
+}
+
+function OrigAnd({ size, line }: { size: number; line: number }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ transform: `translate(${size * 0.08}px, ${size * 0.16}px)` }}><OrigSwash w={line} /></div>
+      <span style={{ fontFamily: "'Allison'", fontSize: size, lineHeight: 1, color: 'var(--ink)', padding: '0 0.04em' }}>and</span>
+      <div style={{ transform: `translate(${-size * 0.06}px, ${size * 0.16}px)` }}><OrigSwash w={line} flip /></div>
+    </div>
+  )
+}
+
 function Rule({ w }: { w: number }) {
   const line: CSSProperties = { display: 'block', width: w, height: 1.5, background: 'var(--gold)' }
   return (
@@ -72,17 +94,24 @@ const sz = <T,>(p: T, l: T) => (portrait ? p : l)
 // The names side by side on one baseline. With capitals, the "and" is lifted
 // so its lowercase sits level with the middle of the capitals.
 function Names() {
-  const F = cursive ? sz(116, 184) : sz(66, 118)
-  const S = cursive ? sz(90, 140) : sz(110, 196)
-  const lift = cursive ? 0 : CAP * F / 2 - AND_MID * S
-  const nm: CSSProperties = cursive
-    ? { fontFamily: "'Allison'", color: 'var(--ink)', margin: 0, lineHeight: 1, fontSize: F }
-    : { ...name, fontSize: F }
+  if (cursive) {
+    // The first cursive version's names and "and", side by side.
+    const nm: CSSProperties = { fontFamily: "'Allison'", color: 'var(--ink)', margin: 0, lineHeight: 0.78, fontSize: sz(112, 156) }
+    return (
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: sz(4, 10), marginTop: sz(50, 26) }}>
+        <p style={nm}>Iman</p>
+        <div style={{ transform: `translateY(${sz(6, 8)}px)` }}><OrigAnd size={sz(80, 106)} line={sz(60, 140)} /></div>
+        <p style={nm}>Hamza</p>
+      </div>
+    )
+  }
+  const F = sz(66, 118), S = sz(110, 196)
+  const lift = CAP * F / 2 - AND_MID * S
   return (
-    <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: sz(16, 26), marginTop: cursive ? sz(50, 10) : sz(70, 44) }}>
-      <p style={nm}>Iman</p>
-      <div style={{ transform: `translateY(${-lift}px)` }}><And size={S} line={sz(40, cursive ? 96 : 118)} gap={S * 0.07} /></div>
-      <p style={nm}>Hamza</p>
+    <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: sz(16, 26), marginTop: sz(70, 44) }}>
+      <p style={{ ...name, fontSize: F }}>Iman</p>
+      <div style={{ transform: `translateY(${-lift}px)` }}><And size={S} line={sz(40, 118)} gap={S * 0.07} /></div>
+      <p style={{ ...name, fontSize: F }}>Hamza</p>
     </div>
   )
 }
