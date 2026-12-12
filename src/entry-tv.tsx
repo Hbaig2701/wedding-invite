@@ -83,7 +83,7 @@ function Names() {
     const capH = 0.68 * F
     const ampH = 0.66 * capH
     const A = ampH / 0.77
-    const gap = sz(26, 40)
+    const gap = sz(38, 62)
     const nm: CSSProperties = { fontFamily: "'Pinyon Script'", color: 'var(--ink)', margin: 0, lineHeight: 1.1, fontSize: F }
     return (
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', marginTop: sz(50, 18) }}>
