@@ -13,7 +13,7 @@ import allison from './assets/fonts/allison-latin-400-normal.woff2'
 applyTheme(shaadiTheme)
 const params = new URLSearchParams(location.search)
 const portrait = params.get('o') === 'portrait'
-// ?names=script writes the names in the same handwriting as the "and".
+// ?names=script writes the names in Pinyon Script, as on the first screen.
 const cursive = params.get('names') === 'script'
 const W = portrait ? 1080 : 1920, H = portrait ? 1920 : 1080
 document.documentElement.style.width = document.body.style.width = `${W}px`
@@ -95,12 +95,13 @@ const sz = <T,>(p: T, l: T) => (portrait ? p : l)
 // so its lowercase sits level with the middle of the capitals.
 function Names() {
   if (cursive) {
-    // The first cursive version's names and "and", side by side.
-    const nm: CSSProperties = { fontFamily: "'Allison'", color: 'var(--ink)', margin: 0, lineHeight: 0.78, fontSize: sz(112, 156) }
+    // The names in Pinyon Script, as on the very first welcome screen, with
+    // the handwritten "and" between them.
+    const nm: CSSProperties = { fontFamily: "'Pinyon Script'", color: 'var(--ink)', margin: 0, lineHeight: 1.1, fontSize: sz(96, 150) }
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: sz(4, 10), marginTop: sz(50, 26) }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: sz(6, 16), marginTop: sz(50, 18) }}>
         <p style={nm}>Iman</p>
-        <div style={{ transform: `translateY(${sz(6, 8)}px)` }}><OrigAnd size={sz(80, 106)} line={sz(60, 140)} /></div>
+        <div style={{ transform: `translateY(${sz(-4, -6)}px)` }}><OrigAnd size={sz(90, 128)} line={sz(54, 120)} /></div>
         <p style={nm}>Hamza</p>
       </div>
     )
@@ -124,7 +125,7 @@ function Welcome() {
         <div className="hero-calligraphy" style={{ width: sz(420, cursive ? 290 : 330), margin: '0 auto' }} />
         <p style={{ ...italic, fontSize: sz(70, 66), marginTop: sz(70, cursive ? 18 : 30) }}>Welcome to the Wedding of</p>
         <Names />
-        <p style={{ ...italic, fontSize: sz(62, 58), marginTop: cursive ? sz(70, 44) : sz(70, 46) }}>December 21st, 2026</p>
+        <p style={{ ...italic, fontSize: sz(62, 58), marginTop: cursive ? sz(60, 24) : sz(70, 46) }}>December 21st, 2026</p>
         <div style={{ margin: sz('56px 0 44px', cursive ? '22px 0 18px' : '30px 0 26px') }}><Rule w={sz(190, 230)} /></div>
         <p style={{ ...italic, fontSize: sz(58, 52) }}>Hosted by</p>
         <p style={{ ...caps, fontSize: sz(44, 50), letterSpacing: sz('0.06em', '0.14em'), marginTop: 12, whiteSpace: 'nowrap' }}>Sania and Shahid Mahmood</p>
