@@ -77,19 +77,19 @@ function Names() {
     // Bodoni Moda's italic ampersand between them. Measured per em: Pinyon's
     // capitals stand 0.68 tall, and the H of "Hamza" sits 0.13 further from
     // its neighbour than the n of "Iman" does (measured on the render); the ampersand's ink spans 0.766 wide by 0.77 tall (from -0.01).
-    // The ampersand is drawn to exactly its ink box, 0.85 of the capitals'
+    // The ampersand is drawn to exactly its ink box, 0.66 of the capitals'
     // height, centred on their middle, with equal space to the ink either side.
     const F = sz(96, 150)
     const capH = 0.68 * F
-    const ampH = 0.85 * capH
+    const ampH = 0.66 * capH
     const A = ampH / 0.77
-    const gap = sz(30, 46)
+    const gap = sz(26, 40)
     const nm: CSSProperties = { fontFamily: "'Pinyon Script'", color: 'var(--ink)', margin: 0, lineHeight: 1.1, fontSize: F }
     return (
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', marginTop: sz(50, 18) }}>
         <p style={{ ...nm, marginRight: gap }}>Iman</p>
         <svg width={0.766 * A} height={ampH} viewBox={`0 0 ${0.766 * A} ${ampH}`}
-          style={{ overflow: 'visible', verticalAlign: 'baseline', transform: `translateY(${-(capH - ampH) / 2}px)` }}>
+          style={{ overflow: 'visible', verticalAlign: 'baseline', transform: `translateY(${-(capH - ampH) / 2 + sz(0, -3)}px)` }}>
           <text x={-0.02 * A} y={0.76 * A} fontFamily="'Bodoni Moda'" fontStyle="italic" fontSize={A} fill="var(--ink)">&amp;</text>
         </svg>
         <p style={{ ...nm, marginLeft: gap - 0.065 * F }}>Hamza</p>
