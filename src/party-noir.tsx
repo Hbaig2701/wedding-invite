@@ -135,7 +135,7 @@ export function NoirInvite() {
     <div style={{ position: 'relative', width: W, height: H, background: '#050404', overflow: 'hidden' }}>
       <Scene />
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', paddingTop: 120, boxSizing: 'border-box' }}>
-        <p style={{ ...caps, ...lift, fontSize: 25, letterSpacing: '0.38em', color: DIM }}>You are invited to a</p>
+        <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', ...sturdy, ...lift, fontSize: 40, margin: 0, color: DIM }}>Please join us for</p>
         <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', fontWeight: 600, fontSize: 128, lineHeight: 1.05, margin: '20px 0 0', fontOpticalSizing: 'none', fontVariationSettings: "'opsz' 14", ...foilText }}>Party Night</p>
         <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', ...sturdy, ...lift, fontSize: 36, margin: '26px 0 0', color: DIM }}>celebrating</p>
         <p style={{ fontFamily: "'Pinyon Noir'", ...lift, fontSize: 110, lineHeight: 1.15, margin: '4px 0 0', color: IVORY, WebkitTextStroke: `0.8px ${IVORY}` }}>
