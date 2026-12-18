@@ -136,20 +136,21 @@ export function NoirInvite() {
       <Scene />
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', paddingTop: 120, boxSizing: 'border-box' }}>
         <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', ...sturdy, ...lift, fontSize: 40, margin: 0, color: DIM }}>Please join us for</p>
-        <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', fontWeight: 600, fontSize: 128, lineHeight: 1.05, margin: '20px 0 -0.25em', padding: '0 0 0.25em', fontOpticalSizing: 'none', fontVariationSettings: "'opsz' 14", ...foilText }}>Party Night</p>
-        <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', ...sturdy, ...lift, fontSize: 36, margin: '26px 0 0', color: DIM }}>celebrating</p>
+        <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', fontWeight: 600, fontSize: 128, lineHeight: 1.05, margin: '14px 0 -0.25em', padding: '0 0 0.25em', fontOpticalSizing: 'none', fontVariationSettings: "'opsz' 14", ...foilText }}>Party Night</p>
+        <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', ...sturdy, ...lift, fontSize: 36, margin: '20px 0 0', color: DIM }}>celebrating</p>
         <p style={{ fontFamily: "'Pinyon Noir'", ...lift, fontSize: 110, lineHeight: 1.15, margin: '4px 0 0', color: IVORY, WebkitTextStroke: `0.8px ${IVORY}` }}>
           Hamza<span style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', fontSize: 64, margin: '0 0.45em', fontOpticalSizing: 'none', fontVariationSettings: "'opsz' 14", fontWeight: 600, WebkitTextStroke: 0, textShadow: 'none', ...foilText }}>&amp;</span>Iman
         </p>
-        <div style={{ margin: '28px 0 30px' }}><Rule /></div>
+        <div style={{ margin: '20px 0 22px' }}><Rule /></div>
         <p style={{ ...caps, ...lift, fontSize: 31, letterSpacing: '0.24em' }}>Friday · 25 December 2026</p>
-        <p style={{ ...caps, ...lift, fontSize: 34, letterSpacing: '0.24em', marginTop: 16, color: BRIGHTGOLD }}>7 PM</p>
-        <p style={{ fontFamily: "'Bodoni Noir'", ...sturdy, ...lift, fontSize: 28, letterSpacing: '0.04em', lineHeight: 1.55, color: IVORY, marginTop: 24 }}>
+        <p style={{ ...caps, ...lift, fontSize: 34, letterSpacing: '0.24em', marginTop: 12, color: BRIGHTGOLD }}>7 PM</p>
+        <p style={{ fontFamily: "'Bodoni Noir'", ...sturdy, ...lift, fontSize: 28, letterSpacing: '0.04em', lineHeight: 1.55, color: IVORY, marginTop: 18 }}>
           House No. 9, Park Lane 2, 17th Street<br />Off Kh-e-Rahat, Phase 6, Karachi
         </p>
-        <div style={{ margin: '30px 0 22px' }}><Rule /></div>
+        <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', ...sturdy, ...lift, fontSize: 32, margin: '16px 0 0', color: BRIGHTGOLD }}>Dress Code is Dark Desi Party Attire</p>
+        <div style={{ margin: '20px 0 14px' }}><Rule /></div>
         <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', ...sturdy, ...lift, fontSize: 34, color: DIM }}>hosted by</p>
-        <p style={{ ...caps, ...lift, fontSize: 31, letterSpacing: '0.3em', marginTop: 10 }}>The Baig Family</p>
+        <p style={{ ...caps, ...lift, fontSize: 31, letterSpacing: '0.3em', marginTop: 6 }}>The Baig Family</p>
       </div>
     </div>
   )
