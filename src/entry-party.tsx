@@ -12,7 +12,18 @@ import garamondItalic from './assets/fonts/eb-garamond-latin-400-italic.woff2'
 // The palette of the Baig family's reception card: pink, sky blue, violet,
 // red and leaf green over gold vines, but loose and confetti-scattered.
 const W = 1080, H = 1350
-const PINK = '#e83e8c', BLUE = '#2fa8df', VIOLET = '#6a3fa0', RED = '#d7263d', GREEN = '#8cc63f', GOLD = '#c9a26b', DEEPGOLD = '#a97a3c', INK = '#3a2a3f'
+// ?theme=dark: the same card on a deep night-plum ground, with the colours
+// lifted so they glow against it.
+const dark = new URLSearchParams(location.search).get('theme') === 'dark'
+const PINK = dark ? '#ff5c9d' : '#e83e8c'
+const BLUE = dark ? '#4cc3f0' : '#2fa8df'
+const VIOLET = dark ? '#b48cf0' : '#6a3fa0'
+const RED = dark ? '#ff4d5e' : '#d7263d'
+const GREEN = dark ? '#9ad64f' : '#8cc63f'
+const GOLD = dark ? '#e2b66e' : '#c9a26b'
+const DEEPGOLD = dark ? '#f2c97c' : '#a97a3c'
+const INK = dark ? '#f6ecdc' : '#3a2a3f'
+const PAPER = dark ? 'radial-gradient(ellipse at 50% 42%, #2b2050 0%, #1a1433 55%, #120d24 100%)' : '#fffdf9'
 
 const face = document.createElement('style')
 face.textContent = [
@@ -155,13 +166,13 @@ function Dots() {
 
 function Invite() {
   return (
-    <div style={{ position: 'relative', width: W, height: H, background: '#fffdf9', overflow: 'hidden' }}>
+    <div style={{ position: 'relative', width: W, height: H, background: PAPER, overflow: 'hidden' }}>
       <Decor />
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', color: INK, paddingTop: 70, boxSizing: 'border-box' }}>
         <p style={{ ...caps, fontWeight: 600, fontSize: 24, letterSpacing: '0.32em', color: PINK }}>You're invited to a</p>
         <p style={{ fontFamily: "'Yellowtail'", fontSize: 160, lineHeight: 1, margin: '14px 0 0', color: VIOLET }}>Party Night</p>
         <p style={{ fontFamily: "'EB Garamond'", fontStyle: 'italic', fontSize: 34, margin: '26px 0 0' }}>to celebrate</p>
-        <p style={{ fontFamily: "'Sacramento'", fontSize: 124, lineHeight: 1.05, margin: '4px 0 0', color: DEEPGOLD, WebkitTextStroke: `1.2px ${DEEPGOLD}` }}>Hamza &amp; Iman</p>
+        <p style={{ fontFamily: "'Sacramento'", fontSize: 124, lineHeight: 1.05, margin: '4px 0 0', color: DEEPGOLD, WebkitTextStroke: `${dark ? 0.6 : 1.2}px ${DEEPGOLD}` }}>Hamza &amp; Iman</p>
         <div style={{ margin: '26px 0 28px' }}><Dots /></div>
         <p style={{ ...caps, fontWeight: 700, fontSize: 34, letterSpacing: '0.14em', color: BLUE }}>Friday · 25th December 2026</p>
         <p style={{ ...caps, fontWeight: 600, fontSize: 30, letterSpacing: '0.14em', color: VIOLET, marginTop: 14 }}>at 7 PM</p>
