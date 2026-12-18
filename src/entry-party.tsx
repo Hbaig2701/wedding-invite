@@ -162,12 +162,13 @@ function Invite() {
         <p style={{ fontFamily: "'Yellowtail'", fontSize: 160, lineHeight: 1, margin: '14px 0 0', color: VIOLET }}>Party Night</p>
         <p style={{ fontFamily: "'EB Garamond'", fontStyle: 'italic', fontSize: 34, margin: '26px 0 0' }}>to celebrate</p>
         <p style={{ fontFamily: "'Sacramento'", fontSize: 124, lineHeight: 1.05, margin: '4px 0 0', color: DEEPGOLD, WebkitTextStroke: `1.2px ${DEEPGOLD}` }}>Hamza &amp; Iman</p>
-        <div style={{ margin: '30px 0 30px' }}><Dots /></div>
+        <div style={{ margin: '26px 0 28px' }}><Dots /></div>
         <p style={{ ...caps, fontWeight: 700, fontSize: 34, letterSpacing: '0.14em', color: BLUE }}>Friday · 25th December 2026</p>
-        <p style={{ ...caps, fontWeight: 400, fontSize: 24, letterSpacing: '0.08em', lineHeight: 1.6, marginTop: 30 }}>
+        <p style={{ ...caps, fontWeight: 600, fontSize: 30, letterSpacing: '0.14em', color: VIOLET, marginTop: 14 }}>at 7 PM</p>
+        <p style={{ ...caps, fontWeight: 400, fontSize: 24, letterSpacing: '0.08em', lineHeight: 1.6, marginTop: 24 }}>
           House No. 9, Park Lane 2, 17th Street<br />Off Khe-bhe-Rahat, Karachi
         </p>
-        <div style={{ margin: '30px 0 26px' }}><Dots /></div>
+        <div style={{ margin: '26px 0 22px' }}><Dots /></div>
         <p style={{ fontFamily: "'EB Garamond'", fontStyle: 'italic', fontSize: 32 }}>Hosted with love by</p>
         <p style={{ ...caps, fontWeight: 600, fontSize: 30, letterSpacing: '0.2em', marginTop: 10, color: PINK }}>The Baig Family</p>
         <p style={{ fontFamily: "'Yellowtail'", fontSize: 44, margin: '34px 0 0', color: RED }}>Bring your dancing shoes!</p>
