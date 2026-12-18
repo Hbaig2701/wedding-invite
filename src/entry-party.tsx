@@ -6,6 +6,7 @@ import josefin400 from './assets/fonts/josefin-sans-latin-400-normal.woff2'
 import josefin600 from './assets/fonts/josefin-sans-latin-600-normal.woff2'
 import josefin700 from './assets/fonts/josefin-sans-latin-700-normal.woff2'
 import garamondItalic from './assets/fonts/eb-garamond-latin-400-italic.woff2'
+import { NoirInvite } from './party-noir'
 
 // Rendered only to produce the Party Night invitation (25 December, Karachi):
 // /party/ at 1080 x 1350 (4:5, made for phones), photographed at 2x.
@@ -187,4 +188,6 @@ function Invite() {
     </div>
   )
 }
-createRoot(document.getElementById('root')!).render(<Invite />)
+// ?theme=noir is the after-dark redesign (black, gold arch, lanterns, petals).
+const noir = new URLSearchParams(location.search).get('theme') === 'noir'
+createRoot(document.getElementById('root')!).render(noir ? <NoirInvite /> : <Invite />)
