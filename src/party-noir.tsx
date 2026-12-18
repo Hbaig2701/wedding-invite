@@ -6,7 +6,8 @@ import pinyon from './assets/fonts/pinyon-script-latin-400-normal.woff2'
 // The Party Night card, after-dark: black ground, a gold Mughal arch, brass
 // lanterns and rose petals for a qawwali-night mood. /party/?theme=noir
 const W = 1080, H = 1350
-const IVORY = '#f3e7cf', GOLD = '#d8b26a', DIM = '#b9a27a'
+// Light tones throughout so the words carry on black; gold kept bright.
+const IVORY = '#fbf3e2', GOLD = '#e8c27a', DIM = '#efdcb4', BRIGHTGOLD = '#f6d58f'
 
 const face = document.createElement('style')
 face.textContent = [
@@ -20,7 +21,7 @@ let seed = 11
 const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
 
 // Gold foil, for strokes and for text.
-const FOIL = 'linear-gradient(100deg, #c08f45 0%, #f8e2a6 20%, #d4a85a 42%, #fcebbd 60%, #c3934a 80%, #f0d08a 100%)'
+const FOIL = 'linear-gradient(100deg, #ecc983 0%, #fff1c8 24%, #f3d38f 48%, #fff5d6 68%, #eac57e 100%)'
 const foilText: CSSProperties = { backgroundImage: FOIL, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }
 
 // A pointed Mughal (ogee) arch: straight sides rising to a curved, pointed top.
@@ -77,6 +78,7 @@ function Dust() {
   for (let i = 0; i < 140; i++) {
     const x = rand() * W, y = rand() * H * 0.9
     const r = 0.6 + rand() * 1.8
+    if (x > 170 && x < W - 170 && y > 260) continue
     out.push(<circle key={i} cx={x} cy={y} r={r} fill="#f6dc9a" opacity={0.15 + rand() * 0.45} />)
   }
   return <g>{out}</g>
@@ -114,10 +116,13 @@ function Scene() {
   )
 }
 
-const caps: CSSProperties = { fontFamily: "'Bodoni Noir'", textTransform: 'uppercase', margin: 0, color: IVORY }
+// Bodoni at a small optical size has sturdier hairlines, which read on a screen.
+const sturdy: CSSProperties = { fontOpticalSizing: 'none', fontVariationSettings: "'opsz' 11", fontWeight: 500 }
+const caps: CSSProperties = { fontFamily: "'Bodoni Noir'", textTransform: 'uppercase', margin: 0, color: IVORY, ...sturdy }
+const lift: CSSProperties = { textShadow: '0 0 14px rgba(0,0,0,0.95), 0 0 4px rgba(0,0,0,0.9)' }
 
 function Rule() {
-  const line: CSSProperties = { display: 'block', width: 120, height: 1, background: GOLD }
+  const line: CSSProperties = { display: 'block', width: 130, height: 1.5, background: GOLD }
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14 }}>
       <i style={line} /><i style={{ display: 'block', width: 8, height: 8, background: GOLD, transform: 'rotate(45deg)' }} /><i style={line} />
@@ -130,21 +135,21 @@ export function NoirInvite() {
     <div style={{ position: 'relative', width: W, height: H, background: '#050404', overflow: 'hidden' }}>
       <Scene />
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', paddingTop: 120, boxSizing: 'border-box' }}>
-        <p style={{ ...caps, fontSize: 21, letterSpacing: '0.42em', color: DIM }}>You are invited to a</p>
-        <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', fontWeight: 500, fontSize: 136, lineHeight: 1.05, margin: '22px 0 0', fontOpticalSizing: 'none', fontVariationSettings: "'opsz' 20", ...foilText }}>Party Night</p>
-        <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', fontSize: 30, margin: '30px 0 0', color: DIM }}>celebrating</p>
-        <p style={{ fontFamily: "'Pinyon Noir'", fontSize: 104, lineHeight: 1.15, margin: '6px 0 0', color: IVORY }}>
-          Hamza<span style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', fontSize: 62, margin: '0 0.45em', fontOpticalSizing: 'none', fontVariationSettings: "'opsz' 20", ...foilText }}>&amp;</span>Iman
+        <p style={{ ...caps, ...lift, fontSize: 25, letterSpacing: '0.38em', color: DIM }}>You are invited to a</p>
+        <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', fontWeight: 600, fontSize: 128, lineHeight: 1.05, margin: '20px 0 0', fontOpticalSizing: 'none', fontVariationSettings: "'opsz' 14", ...foilText }}>Party Night</p>
+        <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', ...sturdy, ...lift, fontSize: 36, margin: '26px 0 0', color: DIM }}>celebrating</p>
+        <p style={{ fontFamily: "'Pinyon Noir'", ...lift, fontSize: 110, lineHeight: 1.15, margin: '4px 0 0', color: IVORY, WebkitTextStroke: `0.8px ${IVORY}` }}>
+          Hamza<span style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', fontSize: 64, margin: '0 0.45em', fontOpticalSizing: 'none', fontVariationSettings: "'opsz' 14", fontWeight: 600, WebkitTextStroke: 0, textShadow: 'none', ...foilText }}>&amp;</span>Iman
         </p>
-        <div style={{ margin: '34px 0 34px' }}><Rule /></div>
-        <p style={{ ...caps, fontSize: 26, letterSpacing: '0.3em' }}>Friday · 25 December 2026</p>
-        <p style={{ ...caps, fontSize: 26, letterSpacing: '0.3em', marginTop: 14, ...foilText }}>7 PM</p>
-        <p style={{ fontFamily: "'Bodoni Noir'", fontSize: 22, letterSpacing: '0.06em', lineHeight: 1.65, color: DIM, marginTop: 28 }}>
+        <div style={{ margin: '28px 0 30px' }}><Rule /></div>
+        <p style={{ ...caps, ...lift, fontSize: 31, letterSpacing: '0.24em' }}>Friday · 25 December 2026</p>
+        <p style={{ ...caps, ...lift, fontSize: 34, letterSpacing: '0.24em', marginTop: 16, color: BRIGHTGOLD }}>7 PM</p>
+        <p style={{ fontFamily: "'Bodoni Noir'", ...sturdy, ...lift, fontSize: 28, letterSpacing: '0.04em', lineHeight: 1.55, color: IVORY, marginTop: 24 }}>
           House No. 9, Park Lane 2, 17th Street<br />Off Khe-bhe-Rahat, Karachi
         </p>
-        <div style={{ margin: '34px 0 26px' }}><Rule /></div>
-        <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', fontSize: 28, color: DIM }}>hosted by</p>
-        <p style={{ ...caps, fontSize: 26, letterSpacing: '0.34em', marginTop: 10 }}>The Baig Family</p>
+        <div style={{ margin: '30px 0 22px' }}><Rule /></div>
+        <p style={{ fontFamily: "'Bodoni Noir'", fontStyle: 'italic', ...sturdy, ...lift, fontSize: 34, color: DIM }}>hosted by</p>
+        <p style={{ ...caps, ...lift, fontSize: 31, letterSpacing: '0.3em', marginTop: 10 }}>The Baig Family</p>
       </div>
     </div>
   )
